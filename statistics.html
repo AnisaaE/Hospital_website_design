@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Hospital Analytics - Novena</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+      /* Стилове за картите с графики */
+      .chart-container {
+          background: #fff;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+          margin-bottom: 30px;
+          position: relative;
+          height: 100%;
+      }
+      .chart-title {
+          font-size: 18px;
+          font-weight: 700;
+          color: #223a66;
+          margin-bottom: 20px;
+          text-align: center;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+      }
+      .stat-number-box {
+          text-align: center;
+          padding: 20px;
+          border-right: 1px solid #eee;
+      }
+      .stat-number-box:last-child { border-right: none; }
+      .stat-num { font-size: 2.5rem; font-weight: 800; color: #e12454; display: block; }
+      .stat-label { font-size: 0.9rem; color: #666; text-transform: uppercase; font-weight: 600; }
+  </style>
+</head>
+
+<body id="top" class="bg-light">
+
+<header id="header-placeholder"></header>
+
+<section class="page-title bg-1">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Annual Report</span>
+          <h1 class="text-capitalize mb-5 text-lg">Hospital Analytics</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pb-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="chart-container p-0">
+                    <div class="row no-gutters">
+                        <div class="col-md-3 stat-number-box">
+                            <span class="stat-num"><span class="counter">98</span>%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                        <div class="col-md-3 stat-number-box">
+                            <span class="stat-num"><span class="counter">24</span>/7</span>
+                            <span class="stat-label">Emergency Care</span>
+                        </div>
+                        <div class="col-md-3 stat-number-box">
+                            <span class="stat-num"><span class="counter">15</span>min</span>
+                            <span class="stat-label">Avg. Wait Time</span>
+                        </div>
+                        <div class="col-md-3 stat-number-box">
+                            <span class="stat-num"><span class="counter">120</span>+</span>
+                            <span class="stat-label">Specialists</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        
+        <div class="row">
+            <div class="col-lg-7 col-md-12">
+                <div class="chart-container">
+                    <h4 class="chart-title">Most Performed Surgeries (2024)</h4>
+                    <canvas id="surgeryChart"></canvas>
+                    <p class="text-muted text-center mt-3 small">Data represents successful procedures per department.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-5 col-md-12">
+                <div class="chart-container">
+                    <h4 class="chart-title">Patient Age Demographics</h4>
+                    <div style="height: 300px; display: flex; justify-content: center;">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                    <p class="text-muted text-center mt-3 small">Distribution of our patients by age group.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            
+            <div class="col-lg-8 col-md-12">
+                <div class="chart-container">
+                    <h4 class="chart-title">Monthly Recovered Patients</h4>
+                    <canvas id="recoveryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <div class="chart-container">
+                    <h4 class="chart-title">Quality Rating</h4>
+                    <canvas id="qualityChart"></canvas>
+                    <p class="text-muted text-center mt-2 small">Based on patient feedback surveys.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section cta-page bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="mb-3">Trust the numbers</h2>
+                <p class="mb-4 lead">Our statistics prove our dedication. Join the thousands of happy patients.</p>
+                <a href="appoinment.html" class="btn btn-main-2 btn-round-full">Become a Patient</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer section gray-bg" id="footer-placeholder"></footer>
+   
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="plugins/counterup/jquery.waypoints.min.js"></script>
+<script src="plugins/counterup/jquery.counterup.min.js"></script>
+<script src="js/script.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $("#header-placeholder").load("header.html");
+        $("#footer-placeholder").load("footer.html");
+
+        // --- 1. BAR CHART (Операции) ---
+        const ctxSurgery = document.getElementById('surgeryChart').getContext('2d');
+        new Chart(ctxSurgery, {
+            type: 'bar',
+            data: {
+                labels: ['Cardiology', 'Orthopedics', 'Neurology', 'Dental', 'General'],
+                datasets: [{
+                    label: '# of Procedures',
+                    data: [120, 190, 80, 250, 300],
+                    backgroundColor: [
+                        'rgba(34, 58, 102, 0.8)', // Тъмносиньо
+                        'rgba(225, 36, 84, 0.8)', // Червено
+                        'rgba(34, 58, 102, 0.6)',
+                        'rgba(225, 36, 84, 0.6)',
+                        'rgba(34, 58, 102, 0.4)'
+                    ],
+                    borderColor: '#223a66',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // --- 2. DOUGHNUT CHART (Възраст) ---
+        const ctxAge = document.getElementById('ageChart').getContext('2d');
+        new Chart(ctxAge, {
+            type: 'doughnut',
+            data: {
+                labels: ['Children (0-12)', 'Teens (13-19)', 'Adults (20-60)', 'Seniors (60+)'],
+                datasets: [{
+                    data: [15, 10, 45, 30],
+                    backgroundColor: [
+                        '#e12454', // Червено
+                        '#223a66', // Синьо
+                        '#444',    // Сиво
+                        '#ddd'     // Светло
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // --- 3. LINE CHART (Възстановени пациенти) ---
+        const ctxRecovery = document.getElementById('recoveryChart').getContext('2d');
+        new Chart(ctxRecovery, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'Recovered Patients',
+                    data: [65, 59, 80, 81, 156, 185, 210],
+                    fill: true,
+                    borderColor: '#e12454',
+                    backgroundColor: 'rgba(225, 36, 84, 0.1)', // Лек червен фон
+                    tension: 0.4 // Прави линията извита (smooth)
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // --- 4. RADAR CHART (Качество) ---
+     // --- 4. POLAR AREA CHART (Качество - Нова версия) ---
+        const ctxQuality = document.getElementById('qualityChart').getContext('2d');
+        new Chart(ctxQuality, {
+            type: 'polarArea', // Сменихме типа от 'radar' на 'polarArea'
+            data: {
+                labels: ['Hygiene', 'Staff Care', 'Wait Time', 'Equipment', 'Price'],
+                datasets: [{
+                    label: 'Patient Rating (out of 10)',
+                    data: [9.5, 9.0, 8.5, 9.8, 8.0],
+                    backgroundColor: [
+                        'rgba(225, 36, 84, 0.7)',  // Червено
+                        'rgba(34, 58, 102, 0.7)',  // Тъмно синьо
+                        'rgba(225, 36, 84, 0.5)',  // По-светло червено
+                        'rgba(34, 58, 102, 0.5)',  // По-светло синьо
+                        'rgba(100, 100, 100, 0.5)' // Сиво
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        pointLabels: {
+                            display: true,
+                            centerPointLabels: true,
+                            font: { size: 12 }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' } // Легендата долу
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

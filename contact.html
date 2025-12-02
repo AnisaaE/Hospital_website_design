@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Contact Us - Novena Medical</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+<header id="header-placeholder"></header>
+
+<section class="page-title bg-1">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Contact Us</span>
+          <h1 class="text-capitalize mb-5 text-lg">Get in Touch</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact-form-wrap section">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                
+                <div class="section-title mb-5">
+                    <h2 class="text-md mb-2">Write us a message</h2>
+                    <div class="divider my-4"></div>
+                    <p class="mb-0">If you have any complaints or suggestions, please fill out the form below.</p>
+                </div>
+
+                <form id="contact-form" class="contact__form" method="post">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="alert alert-success contact__msg" style="display: none" role="alert">
+                                Your message was sent successfully!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <input name="name" id="name" type="text" class="form-control" placeholder="Your Full Name" required>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <input name="email" id="email" type="email" class="form-control" placeholder="Your Email Address" required>
+                            </div>
+                        </div>
+                         <div class="col-lg-12">
+                            <div class="form-group">
+                                <input name="subject" id="subject" type="text" class="form-control" placeholder="Your Query Topic" required>
+                            </div>
+                        </div>
+                         <div class="col-lg-12">
+                            <div class="form-group">
+                                <input name="phone" id="phone" type="text" class="form-control" placeholder="Your Phone Number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group-2 mb-4">
+                        <textarea name="message" id="message" class="form-control" rows="6" placeholder="Your Message" required></textarea>
+                    </div>
+
+                    <div class="text-left">
+                        <button class="btn btn-main btn-round-full" name="submit" type="submit">Send Message</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-6 col-md-12 col-sm-12 mt-5 mt-lg-0">
+                <div class="google-map h-100" style="min-height: 400px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
+                    <iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48331.358892363416!2d29.914098771512283!3d40.79039077348751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cb51a548dc48cd%3A0xcd3b4cfd4accb486!2sMedikal%20Park%20Hastanesi%20%C4%B0zmit!5e0!3m2!1sen!2str!4v1764614416649!5m2!1sen!2str"
+             width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section contact-info pb-20">
+    <div class="container">
+         <div class="row">
+            <div class="col-lg-4 col-sm-6 col-md-6">
+                <div class="contact-block mb-4 mb-lg-0">
+                    <i class="icofont-live-support"></i>
+                    <h5>Call Us</h5>
+                     +823-4565-13456
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6 col-md-6">
+                <div class="contact-block mb-4 mb-lg-0">
+                    <i class="icofont-support-faq"></i>
+                    <h5>Email Us</h5>
+                     contact@mail.com
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6 col-md-6">
+                <div class="contact-block mb-4 mb-lg-0">
+                    <i class="icofont-location-pin"></i>
+                    <h5>Location</h5>
+ Başiskele/Kocaeli         </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer section gray-bg" id="footer-placeholder"> </footer>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="js/script.js"></script>
+
+<script>
+    $(document).ready(function(){
+        // 1. Зареждане на Header
+        $("#header-placeholder").load("header.html");
+		$("#footer-placeholder").load("footer.html");
+
+        // 2. Логика за формата (Симулация)
+        $('#contact-form').on('submit', function(e) {
+            e.preventDefault(); 
+            $('.contact__msg').fadeIn();
+            $('#contact-form')[0].reset();
+            setTimeout(function() {
+                $('.contact__msg').fadeOut();
+            }, 5000);
+        });
+    });
+</script>
+
+</body>
+</html>

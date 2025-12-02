@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="author" content="themefisher.com">
+  <title>Appointments - Novena</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+<!-- Header + Nav (copied/adapted from index) -->
+
+<header id="header-placeholder"></header>
+<!-- Main Content: Appointments List -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-between mb-4">
+      <div class="col-md-8">
+        <h2 class="title-color">Appointments</h2>
+        <p class="text-muted">List of client appointments and final price.</p>
+      </div>
+      <div class="col-md-4 text-right">
+        <h4>Total Outstanding: <span id="totalPrice" class="text-primary">$0.00</span></h4>
+      </div>
+    </div>
+
+    <!-- Actions: Select & Pay -->
+    <div class="row mb-3">
+      <div class="col-md-8">
+        <div class="btn-group" role="group" aria-label="Payment controls">
+          <button id="paySelected" class="btn btn-success">Pay Selected</button>
+          <button id="payAll" class="btn btn-primary">Pay All</button>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <small class="text-muted">Select pending appointments to mark them as paid.</small>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped" id="appointmentsTable">
+        <thead>
+          <tr>
+            <th><input id="selectAll" type="checkbox" aria-label="Select all appointments"></th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Client</th>
+            <th>Doctor</th>
+            <th>Department</th>
+            <th>Final Price ($)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Sample rows — replace with dynamic data as needed -->
+          <tr>
+            <td><input class="select-row" type="checkbox" aria-label="Select John Doe appointment"></td>
+            <td>2025-11-20</td>
+            <td>10:00 AM</td>
+            <td>John Doe</td>
+            <td>Dr. Smith</td>
+            <td>Cardiology</td>
+            <td class="price">150.00</td>
+            <td class="status text-success">Paid</td>
+          </tr>
+          <tr>
+            <td><input class="select-row" type="checkbox" aria-label="Select Jane W. appointment"></td>
+            <td>2025-11-22</td>
+            <td>12:30 PM</td>
+            <td>Jane W.</td>
+            <td>Dr. Lee</td>
+            <td>Dental</td>
+            <td class="price">90.00</td>
+            <td class="status text-warning">Pending</td>
+          </tr>
+          <tr>
+            <td><input class="select-row" type="checkbox" aria-label="Select Ali Khan appointment"></td>
+            <td>2025-11-24</td>
+            <td>09:00 AM</td>
+            <td>Ali Khan</td>
+            <td>Dr. Patel</td>
+            <td>Neurology</td>
+            <td class="price">250.50</td>
+            <td class="status text-success">Paid</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer section gray-bg" id="footer-placeholder"> </footer>
+
+<!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="plugins/counterup/jquery.waypoints.min.js"></script>
+<script src="plugins/counterup/jquery.counterup.min.js"></script>
+
+    <script src="js/script.js"></script>
+    <script src="js/contact.js"></script>
+
+	<script>
+		$(document).ready(function(){
+      
+			$("#header-placeholder").load("header.html");
+			$("#footer-placeholder").load("footer.html");
+		});
+	</script>
+<script>
+  // Client-side logic to compute counts/totals, selection and pay actions
+  (function () {
+    var table = document.getElementById('appointmentsTable');
+    var badge = document.getElementById('appointmentsBadge');
+    var selectAll = document.getElementById('selectAll');
+    var paySelectedBtn = document.getElementById('paySelected');
+    var payAllBtn = document.getElementById('payAll');
+    var totalPriceEl = document.getElementById('totalPrice');
+
+    function getRows() {
+      return Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    }
+
+    function parsePriceCell(cell) {
+      return parseFloat(cell.textContent.replace(/[^0-9.-]+/g,"")) || 0;
+    }
+
+    function computeTotals() {
+      var rows = getRows();
+      var totalAll = 0;
+      var totalUnpaid = 0;
+      var unpaidCount = 0;
+      rows.forEach(function (tr) {
+        var priceCell = tr.querySelector('.price');
+        var statusCell = tr.querySelector('.status');
+        var val = priceCell ? parsePriceCell(priceCell) : 0;
+        totalAll += val;
+        if (statusCell && statusCell.textContent.trim().toLowerCase() !== 'paid') {
+          totalUnpaid += val;
+          unpaidCount++;
+        }
+      });
+      totalPriceEl.textContent = '$' + totalUnpaid.toFixed(2);
+      if (badge) badge.textContent = rows.length;
+    }
+
+    function payRows(rowsToPay) {
+      if (!rowsToPay.length) return;
+      // Sum unpaid among selection
+      var sum = 0;
+      rowsToPay.forEach(function (tr) {
+        var statusCell = tr.querySelector('.status');
+        var priceCell = tr.querySelector('.price');
+        if (statusCell && statusCell.textContent.trim().toLowerCase() !== 'paid') {
+          sum += parsePriceCell(priceCell);
+        }
+      });
+      if (sum === 0) {
+        alert('Selected appointments are already paid or have no price.');
+        return;
+      }
+      var confirmed = confirm('Confirm payment of $' + sum.toFixed(2) + ' for ' + rowsToPay.length + ' appointment(s)?');
+      if (!confirmed) return;
+
+      // Mark as paid
+      rowsToPay.forEach(function (tr) {
+        var statusCell = tr.querySelector('.status');
+        if (statusCell && statusCell.textContent.trim().toLowerCase() !== 'paid') {
+          statusCell.textContent = 'Paid';
+          statusCell.classList.remove('text-warning', 'text-muted');
+          statusCell.classList.add('text-success');
+        }
+        // Uncheck row after pay
+        var ch = tr.querySelector('.select-row');
+        if (ch) ch.checked = false;
+      });
+
+      // Update totals after payment
+      computeTotals();
+      // Uncheck select all if checked
+      if (selectAll) selectAll.checked = false;
+    }
+
+    // Select all toggling
+    if (selectAll) {
+      selectAll.addEventListener('change', function (e) {
+        var checked = !!e.target.checked;
+        getRows().forEach(function (tr) {
+          var ch = tr.querySelector('.select-row');
+          // keep the checkbox enabled for paid rows but they will be ignored if already paid
+          if (ch) ch.checked = checked;
+        });
+      });
+    }
+
+    // Pay selected
+    if (paySelectedBtn) {
+      paySelectedBtn.addEventListener('click', function () {
+        var selectedRows = getRows().filter(function (tr) {
+          var ch = tr.querySelector('.select-row');
+          return ch && ch.checked;
+        });
+        if (!selectedRows.length) {
+          alert('No appointments selected.');
+          return;
+        }
+        payRows(selectedRows);
+      });
+    }
+
+    // Pay all pending
+    if (payAllBtn) {
+      payAllBtn.addEventListener('click', function () {
+        var rowsToPay = getRows().filter(function (tr) {
+          var statusCell = tr.querySelector('.status');
+          return statusCell && statusCell.textContent.trim().toLowerCase() !== 'paid';
+        });
+        if (!rowsToPay.length) {
+          alert('No pending appointments to pay.');
+          return;
+        }
+        // For transparency, check them in the UI
+        rowsToPay.forEach(function (tr) {
+          var ch = tr.querySelector('.select-row');
+          if (ch) ch.checked = true;
+        });
+        payRows(rowsToPay);
+      });
+    }
+
+    // Recompute on load (and initial UI sync)
+    computeTotals();
+  })();
+</script>
+
+</body>
+</html>

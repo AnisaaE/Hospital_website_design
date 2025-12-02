@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Service Details - Novena Medical</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+      .card-box { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+      .feature-list li { margin-bottom: 12px; border-bottom: 1px dashed #eee; padding-bottom: 8px; }
+      .price-tag { font-size: 2.5rem; font-weight: 700; color: #223a66; }
+  </style>
+</head>
+
+<body id="top" class="bg-light">
+
+<header id="header-placeholder"></header>
+
+<section class="page-title bg-1" style="padding: 60px 0;">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Service Details</span>
+          <h1 class="text-capitalize mb-0 text-lg srv-name-title">Loading...</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section service-single">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-8 col-md-7">
+                
+                <div class="card-box">
+                    <img id="srv-image" src="" alt="" class="img-fluid rounded mb-4 w-100" style="max-height: 400px; object-fit: cover;">
+                    
+                    <span id="srv-category" class="badge badge-primary mb-3 px-3 py-2">Category</span>
+                    <h2 id="srv-name" class="mb-4">Loading...</h2>
+                    
+                    <div id="srv-details" class="text-muted mb-5">
+                        <p>Loading details...</p>
+                    </div>
+
+                    <h4 class="mb-4">What is included in this package?</h4>
+                    <ul class="list-unstyled feature-list" id="srv-features">
+                        </ul>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-5">
+                
+                <div class="card-box text-center bg-white border-top border-primary" style="border-top-width: 5px !important;">
+                    <h5 class="text-muted mb-3 text-uppercase">Total Price</h5>
+                    <div id="srv-price" class="price-tag mb-4">...</div>
+                    <p class="mb-4 small text-muted">All taxes and doctor fees included.</p>
+                    <a href="appoinment.html" class="btn btn-main-2 btn-round-full btn-block">Book This Service</a>
+                </div>
+
+                <div class="card-box">
+                    <h4>Need Help?</h4>
+                    <p class="mb-4">Not sure if this package is right for you? Call us for advice.</p>
+                    <h3><i class="icofont-support text-primary mr-2"></i> +23-4565-65768</h3>
+                </div>
+
+                <div class="card-box">
+                    <h5 class="mb-3">Other Categories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="service.html?cat=Check-up"><i class="icofont-simple-right mr-2"></i>Check-up Packages</a></li>
+                        <li class="mb-2"><a href="service.html?cat=Laboratory"><i class="icofont-simple-right mr-2"></i>Laboratory</a></li>
+                        <li class="mb-2"><a href="service.html?cat=Diagnostics"><i class="icofont-simple-right mr-2"></i>Diagnostics</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer section gray-bg" id="footer-placeholder">
+
+</footer>
+   
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/data.js"></script>
+
+<script>
+    $(document).ready(function(){
+        // 1. Зареждаме Header
+        $("#header-placeholder").load("header.html");
+
+        // 2. Зареждаме Footer
+        $("#footer-placeholder").load("footer.html");
+
+        // 2. Взимаме ID от URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceId = urlParams.get('id');
+
+        // 3. Търсим услугата в servicesData (не в doctorsData!)
+        const service = servicesData.find(s => s.id == serviceId);
+
+        if (service) {
+            // Попълваме данните
+            $("#srv-name").text(service.name);
+            $(".srv-name-title").text(service.name);
+            $("#srv-category").text(service.category);
+            $("#srv-price").text(service.price);
+            $("#srv-image").attr("src", service.image);
+            
+            const descText = service.details ? service.details : service.description;
+            $("#srv-details").html("<p>" + descText + "</p>");
+
+            let featuresHtml = "";
+            if(service.features && service.features.length > 0){
+                service.features.forEach(feat => {
+                    featuresHtml += `<li><i class="icofont-check-circled text-success mr-2"></i> ${feat}</li>`;
+                });
+            } else {
+                featuresHtml = "<li>No specific features listed.</li>";
+            }
+            $("#srv-features").html(featuresHtml);
+
+        } else {
+            $(".service-single").html("<div class='container text-center py-5'><h2>Service not found</h2><a href='service.html' class='btn btn-main-2'>Go Back</a></div>");
+        }
+    });
+</script>
+
+</body>
+</html>

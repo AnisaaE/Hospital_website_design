@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Doctor Details - Novena Medical</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+      .doctor-single { padding: 40px 0; }
+      .card-box { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+      
+      /* Стилове за образованието */
+      .edu-item { border-left: 3px solid #e12454; padding-left: 20px; margin-bottom: 25px; position: relative; }
+      
+      /* Стилове за уменията в широката част */
+      .skill-item { background: #f4f9fc; padding: 10px 15px; border-radius: 5px; margin-bottom: 10px; font-weight: 500; }
+  </style>
+</head>
+
+<body id="top" class="bg-light">
+
+<header id="header-placeholder"></header>
+
+<section class="page-title bg-1" style="padding: 60px 0;">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Doctor Details</span>
+          <h1 class="text-capitalize mb-0 text-lg doc-name-title">Loading...</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section doctor-single">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-4 col-md-5">
+                <div class="card-box text-center sticky-top" style="top: 20px;">
+                    <img id="doc-image" src="" alt="" class="img-fluid rounded mb-4 shadow-sm" style="width:100%">
+                    
+                    <h4 id="doc-name" class="mb-2 font-weight-bold">Loading...</h4>
+                    <span id="doc-dept" class="badge badge-primary px-3 py-2 mb-3">...</span>
+
+                    <div class="p-3 bg-light border rounded mb-4">
+                         <small class="text-muted d-block text-uppercase">Consultation Fee</small>
+                         <span id="doc-price" class="h3 text-dark font-weight-bold">...</span>
+                    </div>
+
+                    <h6 class="mb-3">Connect with me:</h6>
+                    <ul class="list-inline doctor-social-links mb-0">
+                        <li class="list-inline-item"><a href="#"><i class="icofont-facebook"></i></a></li>
+                        <li class="list-inline-item"><a href="#"><i class="icofont-twitter"></i></a></li>
+                        <li class="list-inline-item"><a href="#"><i class="icofont-linkedin"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-7">
+                
+                <div class="card-box">
+
+
+					<div class="card-box bg-white border-left border-primary" style="border-left-width: 5px !important;">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h4 class="mb-2">Need an Appointment?</h4>
+                            <p class="mb-0 text-muted">Available for emergency or regular checkups.</p>
+                            <h3 class="text-color mt-2">+23-4565-65768</h3>
+                        </div>
+                        <div class="col-lg-4 text-lg-right mt-3 mt-lg-0">
+                             <a href="appoinment.html" class="btn btn-main-2 btn-round-full">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+				<div class="card-box">
+                    <h3 class="mb-3">Expertise & Skills</h3>
+                    <div class="divider mb-4"></div>
+                    <div class="row" id="doc-skills">
+                        </div>
+                </div>
+
+                    <h3 class="mb-3">Biography</h3>
+                    <div class="divider mb-4"></div>
+                    <div id="doc-description" class="text-muted text-justify">
+                        <p>Loading details...</p>
+                    </div>
+                
+                    <h3 class="mb-3">Education & Qualification</h3>
+                    <div class="divider mb-4"></div>
+                    <div id="doc-education">
+                        </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer section gray-bg" id="footer-placeholder"> </footer>
+   
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="plugins/counterup/jquery.waypoints.min.js"></script>
+<script src="plugins/shuffle/shuffle.min.js"></script>
+<script src="plugins/counterup/jquery.counterup.min.js"></script>
+
+<script src="js/script.js"></script>
+<script src="js/data.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $("#header-placeholder").load("header.html");
+        $("#footer-placeholder").load("footer.html");
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const doctorId = urlParams.get('id');
+        const doctor = doctorsData.find(d => d.id == doctorId);
+
+        if (doctor) {
+            $("#doc-name").text(doctor.name);
+            $(".doc-name-title").text(doctor.name);
+            $("#doc-dept").text(doctor.department);
+            $("#doc-price").text(doctor.price);
+            $("#doc-image").attr("src", doctor.image);
+            $("#doc-description").html("<p>" + doctor.fullDesc + "</p>");
+
+            // Education
+            let eduHtml = "";
+            doctor.education.forEach(edu => {
+                eduHtml += `
+                <div class="edu-item">
+                    <span class="text-muted small font-weight-bold text-uppercase">${edu.year}</span>
+                    <h5 class="mb-1 text-dark mt-1">${edu.degree}</h5>
+                    <p class="mb-0 text-primary">${edu.school}</p>
+                </div>`;
+            });
+            $("#doc-education").html(eduHtml);
+
+            let skillsHtml = "";
+            if(doctor.skills){
+                doctor.skills.forEach(skill => {
+                    skillsHtml += `
+                    <div class="col-md-6">
+                        <div class="skill-item">
+                            <i class="icofont-check-circled text-primary mr-2"></i> ${skill}
+                        </div>
+                    </div>`;
+                });
+                $("#doc-skills").html(skillsHtml);
+            }
+
+        } else {
+            $(".doctor-single").html("<div class='container text-center py-5'><h2>Doctor not found</h2><a href='doctor.html' class='btn btn-main-2'>Go Back</a></div>");
+        }
+    });
+</script>
+
+</body>
+</html>

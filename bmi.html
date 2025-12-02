@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Smart BMI Calculator - Novena</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+      /* Специални стилове за калкулатора */
+      .bmi-box {
+          background: #fff;
+          padding: 40px;
+          border-radius: 15px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      }
+      .result-box {
+          display: none; /* Скрито по подразбиране */
+          background: #f4f9fc;
+          padding: 30px;
+          border-radius: 10px;
+          margin-top: 30px;
+          border-left: 5px solid #223a66;
+      }
+      .bmi-score {
+          font-size: 3rem;
+          font-weight: 800;
+          color: #223a66;
+      }
+      .recommendation-card {
+          border: 2px dashed #e12454;
+          background: #fff;
+          padding: 20px;
+          border-radius: 10px;
+          margin-top: 20px;
+      }
+  </style>
+</head>
+
+<body id="top" class="bg-light">
+
+<header id="header-placeholder"></header>
+
+<section class="page-title bg-1">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Special Feature</span>
+          <h1 class="text-capitalize mb-5 text-lg">Smart Health Calculator</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            
+            <div class="col-lg-5">
+                <div class="bmi-box">
+                    <h3 class="mb-4">Calculate Your BMI</h3>
+                    <p class="mb-4 text-muted">Enter your details to get a health status check and personalized medical recommendation.</p>
+                    
+                    <form id="bmi-form">
+                        <div class="form-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="height" class="form-control" placeholder="Ex: 175" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="weight" class="form-control" placeholder="Ex: 70" required>
+                        </div>
+                        <button type="submit" class="btn btn-main-2 btn-round-full btn-block mt-4">Calculate Now</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <div id="result-container" class="result-box">
+                    
+                    <h4 class="mb-2">Your Results:</h4>
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <span class="d-block text-muted">Your BMI Score</span>
+                            <span class="bmi-score" id="bmi-value">0.0</span>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="d-block text-muted">Status</span>
+                            <h4 id="bmi-status" class="text-primary">Normal</h4>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mt-4 mb-3">👨‍⚕️ Doctor's Recommendation:</h5>
+                    <p id="medical-advice">Loading advice...</p>
+
+                    <div id="suggested-service" class="recommendation-card">
+                        </div>
+
+                </div>
+                
+                <div id="placeholder-image" class="text-center mt-5">
+                    <i class="icofont-heart-beat" style="font-size: 100px; color: #eee;"></i>
+                    <p class="text-muted mt-3">Enter your data to see results.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer section gray-bg" id="footer-placeholder"></footer>
+   
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/data.js"></script> <script>
+    $(document).ready(function(){
+        $("#header-placeholder").load("header.html");
+        $("#footer-placeholder").load("footer.html");
+
+        // ЛОГИКА ЗА КАЛКУЛАТОРА
+        $("#bmi-form").on("submit", function(e){
+            e.preventDefault();
+
+            // 1. Взимане на данни
+            let h = parseFloat($("#height").val());
+            let w = parseFloat($("#weight").val());
+
+            if(h > 0 && w > 0){
+                // 2. Смятане (Формула: кг / м²)
+                let heightInMeters = h / 100;
+                let bmi = w / (heightInMeters * heightInMeters);
+                bmi = bmi.toFixed(1); // Закръгляне до 1 знак
+
+                // 3. Логика за статус и препоръка
+                let status = "";
+                let advice = "";
+                let recommendedServiceId = 0; // ID от data.js
+
+                if (bmi < 18.5) {
+                    status = "Underweight";
+                    advice = "Your body weight is lower than normal. We recommend a full blood test to check for vitamin deficiencies or anemia.";
+                    recommendedServiceId = 5; // ID 5 е "Full Blood Panel" в data.js
+                } 
+                else if (bmi >= 18.5 && bmi <= 24.9) {
+                    status = "Healthy Weight";
+                    advice = "Great job! Keep maintaining your health. We recommend a standard annual check-up to stay safe.";
+                    recommendedServiceId = 1; // ID 1 е "Standard Check-up"
+                } 
+                else if (bmi >= 25 && bmi <= 29.9) {
+                    status = "Overweight";
+                    advice = "You are slightly above the ideal weight. It's a good time to check your heart health and cholesterol levels.";
+                    recommendedServiceId = 1; // Standard Check-up (или Cardiac ако имаш)
+                } 
+                else {
+                    status = "Obese";
+                    advice = "Your health might be at risk. We strongly recommend a full body scan or a cardiac consultation.";
+                    recommendedServiceId = 8; // ID 8 е "MRI Scan" (или кардиология)
+                }
+
+                // 4. Показване на резултатите
+                $("#bmi-value").text(bmi);
+                $("#bmi-status").text(status);
+                $("#medical-advice").text(advice);
+
+                // Оцветяване на статуса
+                if(status === "Healthy Weight") {
+                    $("#bmi-status").css("color", "#28a745"); // Зелено
+                } else {
+                    $("#bmi-status").css("color", "#e12454"); // Червено
+                }
+
+                // 5. Взимане на услугата от data.js и показване
+                if(typeof servicesData !== 'undefined') {
+                    const service = servicesData.find(s => s.id == recommendedServiceId);
+                    if(service) {
+                        const serviceHtml = `
+                            <div class="media">
+                                <img src="${service.image}" class="mr-3 rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                                <div class="media-body">
+                                    <h6 class="mt-0">Recommended for you:</h6>
+                                    <h5 class="text-dark">${service.name}</h5>
+                                    <a href="service-single.html?id=${service.id}" class="btn btn-main-2 btn-round-full btn-sm mt-1">View Package</a>
+                                </div>
+                            </div>
+                        `;
+                        $("#suggested-service").html(serviceHtml);
+                    }
+                }
+
+                // Анимация за появяване
+                $("#placeholder-image").hide();
+                $("#result-container").fadeIn();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

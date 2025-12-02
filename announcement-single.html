@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Announcement Details</title>
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+<header id="header-placeholder"></header>
+
+<section class="page-title bg-1">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Details</span>
+          <h1 class="text-capitalize mb-5 text-lg ann-title">Loading...</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section blog-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="single-blog-item">
+                    <img id="ann-image" src="" alt="" class="img-fluid w-100 rounded mb-5">
+
+                    <div class="blog-item-content">
+                        <div class="blog-item-meta mb-3">
+                            <span id="ann-cat" class="text-color-2 text-capitalize mr-3"><i class="icofont-book-mark mr-2"></i>...</span>
+                            <span id="ann-date" class="text-black text-capitalize mr-3"><i class="icofont-calendar mr-2"></i>...</span>
+                        </div> 
+
+                        <h2 id="ann-header" class="mb-4 text-md">...</h2>
+
+                        <div id="ann-content" class="lead mb-4"></div>
+                        <div id="ann-details"></div>
+
+                        <div class="mt-5 p-4 bg-light rounded">
+                            <h5 class="mb-3">Attachments & Downloads</h5>
+                            <div id="ann-files">
+                                </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer section gray-bg" id="footer-placeholder"> </footer>
+   
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/data.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $("#header-placeholder").load("header.html");
+        $("#footer-placeholder").load("footer.html");
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const item = announcementsData.find(x => x.id == id);
+
+        if(item) {
+            $(".ann-title").text(item.title);
+            $("#ann-header").text(item.title);
+            $("#ann-image").attr("src", item.image);
+            $("#ann-cat").html(`<i class="icofont-book-mark mr-2"></i> ${item.category}`);
+            $("#ann-date").html(`<i class="icofont-calendar mr-2"></i> ${item.date}`);
+            $("#ann-content").text(item.content);
+            $("#ann-details").html(item.details);
+
+            // Render Files
+            let filesHtml = "";
+            if(item.files && item.files.length > 0) {
+                item.files.forEach(f => {
+                    let icon = "icofont-file-document";
+                    let colorClass = "btn-primary";
+                    
+                    if(f.type === "PDF") { icon = "icofont-file-pdf"; colorClass = "btn-danger"; }
+                    if(f.type === "Word") { icon = "icofont-file-word"; colorClass = "btn-primary"; }
+                    if(f.type === "Image") { icon = "icofont-file-image"; colorClass = "btn-success"; }
+
+                    filesHtml += `
+                    <a href="#" class="btn ${colorClass} btn-icon btn-round-full mr-3 mb-2">
+                        <i class="${icon} mr-2"></i> Download ${f.type} (${f.name})
+                    </a>`;
+                });
+            } else {
+                filesHtml = "<p class='text-muted'>No attachments for this post.</p>";
+            }
+            $("#ann-files").html(filesHtml);
+
+        } else {
+            $(".single-blog-item").html("<h3>Post not found.</h3>");
+        }
+    });
+</script>
+
+</body>
+</html>

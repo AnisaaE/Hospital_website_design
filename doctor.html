@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="description" content="Orbitor,business,company,agency,modern,bootstrap4,tech,software">
+  <meta name="author" content="themefisher.com">
+
+  <title>Novena- Health & Care Medical template</title>
+
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+  <link rel="stylesheet" href="plugins/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/icofont/icofont.min.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick-carousel/slick/slick-theme.css">
+
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body id="top">
+
+<header id="header-placeholder">
+</header>
+<section class="page-title bg-1">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="block text-center">
+          <span class="text-white">Our Specialists</span>
+          <h1 class="text-capitalize mb-5 text-lg" id="page-main-title">All Doctors</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section doctors">
+  <div class="container">
+     
+
+    <div id="doctors-container">
+        </div>
+  </div>
+</section>
+
+<footer class="footer section gray-bg" id="footer-placeholder"> </footer>
+ 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+<script src="plugins/bootstrap/js/popper.js"></script>
+<script src="plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="plugins/slick-carousel/slick/slick.min.js"></script>
+<script src="plugins/counterup/jquery.waypoints.min.js"></script>
+<script src="plugins/shuffle/shuffle.min.js"></script>
+<script src="plugins/counterup/jquery.counterup.min.js"></script>
+<script src="js/script.js"></script>
+
+    <script src="js/script.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/data.js"></script>
+
+    <script>
+        $(document).ready(function(){
+            // 1. Зареждаме Header и Footer
+            $("#header-placeholder").load("header.html");
+            $("#footer-placeholder").load("footer.html");
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedDept = urlParams.get('dept'); 
+
+            let filteredDoctors = [];
+
+            if (selectedDept) {
+                filteredDoctors = doctorsData.filter(doc => doc.department === selectedDept);
+                
+                $("#page-main-title").text(selectedDept + " Doctors");
+                $("#section-heading").text("Specialists in " + selectedDept);
+            } else {
+                // Ако няма избран отдел, показваме всички
+                filteredDoctors = doctorsData;
+                $("#page-main-title").text("All Doctors");
+                $("#section-heading").text("All Specialists");
+            }
+
+            // 4. Генериране на HTML за докторите
+            let doctorsHtml = "";
+
+            if (filteredDoctors.length > 0) {
+                filteredDoctors.forEach(doc => {
+                    doctorsHtml += `
+                    <div class="col-lg-3 col-sm-6 col-md-6 mb-4 shuffle-item">
+                        <div class="position-relative doctor-inner-box">
+                            <div class="doctor-profile">
+                               <div class="doctor-img">
+                                    <img src="${doc.image}" alt="doctor-image" class="img-fluid w-100">
+                               </div>
+                            </div>
+                            <div class="content mt-3">
+                                <h4 class="mb-0"><a href="doctor-single.html?id=${doc.id}">${doc.name}</a></h4>
+                                <p>${doc.department}</p>
+                            </div> 
+                        </div>
+                    </div>`;
+                });
+            } else {
+                doctorsHtml = `<div class="col-12 text-center"><h4>No doctors found in this department.</h4></div>`;
+            }
+
+            $("#doctors-container").html(doctorsHtml);
+        });
+    </script>
+
+  </body>
+  </html>
