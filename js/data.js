@@ -43,10 +43,10 @@ const doctorsData = [
     },
     {
         id: 4,
-        name: "Dr. Edward John",
+        name: "Dr. Elena John",
         department: "Pediatry",
         price: "$90",
-        image: "images/team/pediatry.jpg",
+        image: "https://seaview.choc.org/wp-content/uploads/sites/7/2021/09/retina@2x-1140x600.jpg",
         shortDesc: "Compassionate care for children from newborns to adolescents.",
         fullDesc: "Dr. John loves working with children. He specializes in pediatric development, vaccinations, and treating common childhood illnesses with a gentle and friendly approach.",
         education: [
@@ -83,13 +83,12 @@ const doctorsData = [
 ];
 
 const servicesData = [
-    // --- CHECK-UP PACKAGES ---
     {
         id: 1,
         name: "Standard Check-up",
         category: "Check-up",
         price: "$150",
-        image: "images/service/service-1.jpg",
+        image: "https://simshospitals.com/wp-content/uploads/2022/12/health-check-ups.png",
         description: "Includes Full Blood Count, ECG, Internal Medicine consultation, and Chest X-Ray.",
         details: "Our Standard Check-up package is designed to provide a comprehensive overview of your current health status. It is recommended for adults under 40 to be performed once a year. This screening helps in the early detection of common health issues such as anemia, infection, hypertension, and lung diseases.",
         features: [
@@ -124,7 +123,7 @@ const servicesData = [
         name: "Child Health Package",
         category: "Check-up",
         price: "$100",
-        image: "images/service/service-4.jpg",
+        image: "https://intrepidhealthgroup.com/wp-content/uploads/2024/08/Childrens-Healthcare-1.jpg",
         description: "Full screening for children. Includes Eye exam, ENT check, and Pediatrician consultation.",
         details: "Ensure your child is growing healthy and strong. This package checks for vision problems, hearing issues, and general growth development markers.",
         features: [
@@ -152,13 +151,12 @@ const servicesData = [
             "Triglycerides"
         ]
     },
-    // Добави за останалите...
     {
         id: 8,
         name: "MRI Scan (Full Body)",
         category: "Diagnostics",
         price: "$400",
-        image: "images/service/service-3.jpg",
+        image: "https://practiceplusgroup.com/wp-content/uploads/2025/07/news-mri-scanner.webp",
         description: "High-resolution Magnetic Resonance Imaging.",
         details: "Our state-of-the-art 3 Tesla MRI machine provides crystal clear images of soft tissues. Non-invasive and radiation-free.",
         features: [
@@ -175,9 +173,9 @@ const announcementsData = [
     {
         id: 1,
         title: "Free Heart Screening Camp",
-        date: "2025-11-20", // Формат YYYY-MM-DD за лесно сортиране
+        date: "2025-11-20", 
         category: "Campaign",
-        image: "images/blog/blog-1.jpg",
+        image: "https://lubasmedical.com/wp-content/uploads/2018/06/ezgif.com-gif-maker-21-1.jpg",
         content: "Join us for a free heart health check-up this weekend. Our cardiologists will be performing free ECG and blood pressure checks for citizens over 50.",
         details: "We are organizing a massive health camp aiming to prevent cardiovascular diseases. The event will take place in the main hall. Please bring your ID. We expect over 500 participants.",
         files: [
@@ -190,17 +188,17 @@ const announcementsData = [
         title: "New MRI Machine Arrived",
         date: "2025-11-15",
         category: "News",
-        image: "images/blog/blog-2.jpg",
+        image: "https://phelpshealth.org/sites/default/files/2019-11/01_MR_2909_NGWB_Rillias_30T_5A_13%20def_V2_C.jpg",
         content: "We have upgraded our radiology department with the latest 3 Tesla MRI machine for better diagnostics.",
         details: "The new machine provides 40% clearer images and reduces scan time by half. This is a huge step forward for our Neurology and Orthopedics departments.",
-        files: [] // Няма файлове
+        files: [] 
     },
     {
         id: 3,
         title: "50% Discount on Dental Care",
         date: "2025-11-10",
         category: "Campaign",
-        image: "images/blog/blog-4.jpg",
+        image: "images/blog/blog-1.jpg",
         content: "Get half price on teeth whitening and cleaning services until the end of the month.",
         details: "Valid for all patients. Appointment is required. This campaign is part of our 'Healthy Smile' initiative.",
         files: [
@@ -212,7 +210,7 @@ const announcementsData = [
         title: "COVID-19 Vaccination Update",
         date: "2025-11-05",
         category: "Announcement",
-        image: "images/blog/blog-1.jpg",
+        image: "https://emhealth.org/wp-content/uploads/sites/2/2022/11/Depositphotos_351906518_xl-2015-scaled.jpg",
         content: "New booster shots are available for risk groups. Visit us between 9 AM and 5 PM.",
         details: "Please bring your vaccination card. No appointment needed for citizens over 65.",
         files: [
@@ -224,7 +222,7 @@ const announcementsData = [
         title: "Blood Donation Drive",
         date: "2025-10-28",
         category: "Event",
-        image: "images/blog/blog-2.jpg",
+        image: "https://ssbhealthcare.com/wp-content/uploads/2023/06/close-up-patient-with-tubes-her-arm-squeezing-ball-her-hand-while-donating-blood_1200x800.jpg",
         content: "Give blood, save a life. Our mobile blood bank will be at the city center.",
         details: "Every donor gets a free health check and a snack pack. Your blood can save up to 3 lives.",
         files: []

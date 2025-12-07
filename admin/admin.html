@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Admin Panel - Novena Hospital</title>
+  <title>Admin Login - Novena</title>
   <link rel="shortcut icon" type="image/x-icon" href="../images/favicon.ico" />
   
   <link rel="stylesheet" href="../plugins/bootstrap/css/bootstrap.min.css">
@@ -11,7 +11,34 @@
 
   <style>
       body { background-color: #f4f6f9; overflow-x: hidden; }
-      .admin-wrapper { display: flex; min-height: 100vh; }
+
+      /* --- 1. LOGIN SCREEN STYLES (За вход) --- */
+      .login-container {
+          position: fixed;
+          top: 0; left: 0; width: 100%; height: 100%;
+          background: #223a66; /* Тъмносиньо */
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 9999;
+      }
+      .login-box {
+          background: white;
+          padding: 40px;
+          border-radius: 10px;
+          width: 100%;
+          max-width: 400px;
+          box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+          text-align: center;
+      }
+      .login-box img { max-width: 150px; margin-bottom: 20px; }
+
+      /* --- 2. ADMIN DASHBOARD STYLES (Скрито по подразбиране) --- */
+      #admin-wrapper {
+          display: none; /* ВАЖНО: Скрито докато не се логнеш */
+          min-height: 100vh;
+      }
+      
       .sidebar { width: 250px; background: #223a66; color: #fff; flex-shrink: 0; padding-top: 20px; position: fixed; height: 100%; }
       .sidebar .logo { text-align: center; margin-bottom: 30px; padding: 0 15px; }
       .sidebar .logo img { filter: brightness(0) invert(1); max-width: 150px; }
@@ -32,286 +59,195 @@
 </head>
 <body>
 
-<div class="admin-wrapper">
-    
-    <nav class="sidebar">
-        <div class="logo">
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
             <img src="../images/logo.png" alt="Novena Logo">
+            <h4 class="mb-4">Admin Login</h4>
+            <form id="loginForm">
+                <div class="form-group text-left">
+                    <label>Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="admin" required>
+                </div>
+                <div class="form-group text-left">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="1234" required>
+                </div>
+                <div id="loginError" class="text-danger mb-3" style="display:none; font-size: 14px;">Invalid username or password!</div>
+                <button type="submit" class="btn btn-main btn-round-full btn-block">Login</button>
+            </form>
+            <p class="mt-3 text-muted"><small>User: admin | Pass: 1234</small></p>
+            <a href="../index.html" class="text-muted small">← Back to Website</a>
         </div>
-        <div class="nav flex-column" role="tablist">
-            <a class="nav-link active" onclick="openTab('dashboard')"><i class="icofont-dashboard-web"></i> Dashboard</a>
-            <a class="nav-link" onclick="openTab('appointments')"><i class="icofont-ui-calendar"></i> Appointments</a>
-            <a class="nav-link" onclick="openTab('announcements')"><i class="icofont-megaphone-alt"></i> Announcements</a>
-            <a class="nav-link" onclick="openTab('doctors')"><i class="icofont-doctor"></i> Doctors</a>
-            <a class="nav-link" onclick="openTab('services')"><i class="icofont-first-aid"></i> Services</a>
-            <a class="nav-link mt-5" href="../index.html"><i class="icofont-logout"></i> Logout to Site</a>
-        </div>
-    </nav>
+    </div>
 
-    <main class="main-content">
+    <div id="admin-wrapper">
         
-        <div class="admin-header">
-            <h4 class="mb-0 text-color-2" id="page-title">Admin Dashboard</h4>
-            <div class="user-info d-flex align-items-center">
-                <span class="mr-3 text-muted">Welcome, <strong>Admin</strong></span>
-                <img src="../images/team/1.jpg" class="rounded-circle" width="40" height="40" alt="Admin">
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="../images/logo.png" alt="Novena Logo">
             </div>
-        </div>
+            <div class="nav flex-column" role="tablist">
+                <a class="nav-link active" onclick="openTab('dashboard')"><i class="icofont-dashboard-web"></i> Dashboard</a>
+                <a class="nav-link" onclick="openTab('appointments')"><i class="icofont-ui-calendar"></i> Appointments</a>
+                <a class="nav-link" onclick="openTab('announcements')"><i class="icofont-megaphone-alt"></i> Announcements</a>
+                <a class="nav-link" onclick="openTab('doctors')"><i class="icofont-doctor"></i> Doctors</a>
+                <a class="nav-link" onclick="openTab('services')"><i class="icofont-first-aid"></i> Services</a>
+                <a class="nav-link mt-5" onclick="logout()"><i class="icofont-logout"></i> Logout</a>
+            </div>
+        </nav>
 
-        <div id="dashboard" class="tab-pane active">
-            <div class="row">
-                <div class="col-lg-3 col-md-6">
-                    <div class="card-box text-center">
-                        <h2 class="text-primary">150</h2>
-                        <p class="text-muted">Total Appointments</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="card-box text-center">
-                        <h2 class="text-success">12</h2>
-                        <p class="text-muted">Active Doctors</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="card-box text-center">
-                        <h2 class="text-warning">5</h2>
-                        <p class="text-muted">New Campaigns</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="card-box text-center">
-                        <h2 class="text-info">8</h2>
-                        <p class="text-muted">Services</p>
-                    </div>
+        <main class="main-content">
+            
+            <div class="admin-header">
+                <h4 class="mb-0 text-color-2" id="page-title">Admin Dashboard</h4>
+                <div class="user-info d-flex align-items-center">
+                    <span class="mr-3 text-muted">Welcome, <strong>Admin</strong></span>
+                    <img src="../images/team/1.jpg" class="rounded-circle" width="40" height="40" alt="Admin">
                 </div>
             </div>
-            
-            <div class="row">
-                <div class="col-12">
-                    <div class="card-box">
-                        <h5 class="mb-4">Patient Visits (Last Month)</h5>
-                        <div style="height: 350px; width: 100%;">
-                            <canvas id="doctorVisitsChart"></canvas>
+
+            <div id="dashboard" class="tab-pane active">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6"><div class="card-box text-center"><h2 class="text-primary">150</h2><p class="text-muted">Total Appointments</p></div></div>
+                    <div class="col-lg-3 col-md-6"><div class="card-box text-center"><h2 class="text-success">12</h2><p class="text-muted">Active Doctors</p></div></div>
+                    <div class="col-lg-3 col-md-6"><div class="card-box text-center"><h2 class="text-warning">5</h2><p class="text-muted">New Campaigns</p></div></div>
+                    <div class="col-lg-3 col-md-6"><div class="card-box text-center"><h2 class="text-info">8</h2><p class="text-muted">Services</p></div></div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card-box">
+                            <h5 class="mb-4">Patient Visits (Last Month)</h5>
+                            <div style="height: 350px; width: 100%;"><canvas id="doctorVisitsChart"></canvas></div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div id="appointments" class="tab-pane">
-            <div class="card-box">
-                <h5 class="mb-4">Patient Appointments</h5>
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead class="thead-light">
-                            <tr>
-                                <th>Patient Name</th>
-                                <th>Doctor / Department</th>
-                                <th>Date & Time</th>
-                                <th>Phone</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>John Doe</td>
-                                <td>Dr. Thomas Henry <br><small class="text-muted">Cardiology</small></td>
-                                <td>2025-12-05 <br> 10:00 AM</td>
-                                <td>+359 888 111 222</td>
-                                <td><span class="badge badge-warning text-white">Pending</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-success"><i class="icofont-check"></i></button>
-                                    <button class="btn btn-sm btn-danger"><i class="icofont-close"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Jane Smith</td>
-                                <td>Dr. Harrison Samuel <br><small class="text-muted">Radiology</small></td>
-                                <td>2025-12-06 <br> 14:30 PM</td>
-                                <td>+359 888 333 444</td>
-                                <td><span class="badge badge-success">Confirmed</span></td>
-                                <td>
-                                    <button class="btn btn-sm btn-outline-secondary" disabled><i class="icofont-check"></i></button>
-                                </td>
-                            </tr>
-                            </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div id="announcements" class="tab-pane">
-            <div class="row">
-                <div class="col-lg-4">
-                    <div class="card-box">
-                        <h5 class="mb-4">Add Announcement</h5>
-                        <form>
-                            <div class="form-group"><label>Title</label><input type="text" class="form-control"></div>
-                            <div class="form-group"><label>Date</label><input type="date" class="form-control"></div>
-                            <div class="form-group">
-                                <label>Category</label>
-                                <select class="form-control">
-                                    <option>Campaign</option>
-                                    <option>News</option>
-                                </select>
-                            </div>
-                            <div class="form-group"><label>Content</label><textarea class="form-control" rows="3"></textarea></div>
-                            <button class="btn btn-main btn-round-full w-100 mt-2">Publish</button>
-                        </form>
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <div class="card-box">
-                        <h5 class="mb-4">Live Announcements</h5>
+            <div id="appointments" class="tab-pane">
+                <div class="card-box">
+                    <h5 class="mb-4">Patient Appointments</h5>
+                    <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>Title</th><th>Date</th><th>Category</th><th>Action</th></tr></thead>
+                            <thead class="thead-light"><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
                             <tbody>
-                                <tr><td>Free Heart Screening</td><td>2025-11-28</td><td><span class="badge badge-success">Campaign</span></td><td><button class="btn btn-sm btn-danger"><i class="icofont-trash"></i></button></td></tr>
-                                <tr><td>New MRI Machine</td><td>2025-11-15</td><td><span class="badge badge-info">News</span></td><td><button class="btn btn-sm btn-danger"><i class="icofont-trash"></i></button></td></tr>
+                                <tr><td>John Doe</td><td>Dr. Henry</td><td>2025-12-05</td><td><span class="badge badge-warning text-white">Pending</span></td><td><button class="btn btn-sm btn-success"><i class="icofont-check"></i></button></td></tr>
+                                <tr><td>Jane Smith</td><td>Dr. Samuel</td><td>2025-12-06</td><td><span class="badge badge-success">Confirmed</span></td><td><button class="btn btn-sm btn-secondary" disabled><i class="icofont-check"></i></button></td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div id="doctors" class="tab-pane">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="card-box">
-                        <h5 class="mb-4">Add New Doctor</h5>
-                        <form>
-                            <div class="form-group"><label>Doctor Name</label><input type="text" class="form-control" placeholder="Dr. Name Surname"></div>
-                            <div class="form-group">
-                                <label>Department</label>
-                                <select class="form-control">
-                                    <option>Cardiology</option>
-                                    <option>Neurology</option>
-                                    <option>Dental</option>
-                                    <option>Radiology</option>
-                                </select>
-                            </div>
-                            <div class="form-group"><label>Consultation Fee</label><input type="text" class="form-control" placeholder="$150"></div>
-                            <div class="form-group"><label>Photo</label><input type="file" class="form-control-file"></div>
-                            <div class="form-group"><label>Bio</label><textarea class="form-control" rows="3"></textarea></div>
-                            <button class="btn btn-main btn-round-full w-100">Add Doctor</button>
-                        </form>
+            <div id="announcements" class="tab-pane">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="card-box">
+                            <h5 class="mb-4">Add Announcement</h5>
+                            <form><div class="form-group"><label>Title</label><input type="text" class="form-control"></div><button class="btn btn-main btn-round-full w-100 mt-2">Publish</button></form>
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-7">
-                    <div class="card-box">
-                        <h5 class="mb-4">Doctor List</h5>
-                        <ul class="list-group">
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <div><strong>Dr. Thomas Henry</strong> <br> <small>Cardiology</small></div>
-                                <button class="btn btn-sm btn-outline-danger">Remove</button>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <div><strong>Dr. Harrison Samuel</strong> <br> <small>Radiology</small></div>
-                                <button class="btn btn-sm btn-outline-danger">Remove</button>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <div><strong>Dr. Alexander James</strong> <br> <small>Dental</small></div>
-                                <button class="btn btn-sm btn-outline-danger">Remove</button>
-                            </li>
-                        </ul>
+                    <div class="col-lg-8">
+                        <div class="card-box"><h5 class="mb-4">Live Announcements</h5><table class="table"><tr><td>Free Heart Screening</td><td>2025-11-28</td></tr></table></div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div id="services" class="tab-pane">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="card-box">
-                        <h5 class="mb-4">Add New Service / Package</h5>
-                        <form>
-                            <div class="form-group"><label>Service Name</label><input type="text" class="form-control" placeholder="e.g. Full Body Checkup"></div>
-                            <div class="form-group">
-                                <label>Category</label>
-                                <select class="form-control">
-                                    <option>Check-up</option>
-                                    <option>Laboratory</option>
-                                    <option>Diagnostics</option>
-                                </select>
-                            </div>
-                            <div class="form-group"><label>Price</label><input type="text" class="form-control" placeholder="$200"></div>
-                            <div class="form-group"><label>Included Features (comma separated)</label><textarea class="form-control" rows="3" placeholder="Blood test, ECG, X-Ray..."></textarea></div>
-                            <button class="btn btn-main btn-round-full w-100">Add Service</button>
-                        </form>
+            <div id="doctors" class="tab-pane">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <div class="card-box">
+                            <h5 class="mb-4">Add New Doctor</h5>
+                            <form>
+                                <div class="form-group"><label>Name</label><input type="text" class="form-control"></div>
+                                <div class="form-group"><label>Dept</label><select class="form-control"><option>Cardiology</option></select></div>
+                                <button class="btn btn-main btn-round-full w-100">Add</button>
+                            </form>
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-7">
-                    <div class="card-box">
-                        <h5 class="mb-4">Current Services</h5>
-                        <table class="table table-sm">
-                            <thead><tr><th>Name</th><th>Category</th><th>Price</th><th></th></tr></thead>
-                            <tbody>
-                                <tr><td>Standard Check-up</td><td>Check-up</td><td>$150</td><td><i class="icofont-trash text-danger pointer"></i></td></tr>
-                                <tr><td>MRI Scan</td><td>Diagnostics</td><td>$400</td><td><i class="icofont-trash text-danger pointer"></i></td></tr>
-                                <tr><td>Blood Panel</td><td>Laboratory</td><td>$50</td><td><i class="icofont-trash text-danger pointer"></i></td></tr>
-                            </tbody>
-                        </table>
+                    <div class="col-lg-7">
+                        <div class="card-box"><h5 class="mb-4">Doctor List</h5><ul><li>Dr. Henry - Cardio</li></ul></div>
                     </div>
                 </div>
             </div>
-        </div>
 
-    </main>
-</div>
+            <div id="services" class="tab-pane">
+                <div class="row">
+                     <div class="col-lg-5">
+                        <div class="card-box"><h5 class="mb-4">Add Service</h5><form><input class="form-control mb-2" placeholder="Name"><button class="btn btn-main w-100">Add</button></form></div>
+                     </div>
+                     <div class="col-lg-7">
+                        <div class="card-box"><h5 class="mb-4">Services</h5><table class="table"><tr><td>Check-up</td><td>$150</td></tr></table></div>
+                     </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="../plugins/bootstrap/js/bootstrap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    // 1. SIMPLE TAB SWITCHING LOGIC
-    function openTab(tabName) {
-        // Hide all tabs
-        var tabs = document.getElementsByClassName("tab-pane");
-        for (var i = 0; i < tabs.length; i++) {
-            tabs[i].classList.remove("active");
-        }
-        // Deactivate sidebar links
-        var links = document.querySelectorAll(".sidebar .nav-link");
-        for (var i = 0; i < links.length; i++) {
-            links[i].classList.remove("active");
-        }
+    $(document).ready(function(){
+        $("#loginForm").on("submit", function(e){
+            e.preventDefault();
+            var u = $("#username").val();
+            var p = $("#password").val();
 
-        // Show selected tab
-        document.getElementById(tabName).classList.add("active");
+            if(u === 'admin' && p === '1234') {
+                showDashboard();
+                initChart(); 
+            } else {
+                $("#loginError").show(); 
+            }
+        });
+    });
+
+    function showDashboard() {
+        $("#loginScreen").fadeOut(300, function(){
+            $("#admin-wrapper").fadeIn(300).css("display", "flex"); 
+        });
+    }
+
+    function logout() {
+        location.reload(); 
+    }
+
+    function openTab(tabName) {
+        $(".tab-pane").removeClass("active");
+        $(".sidebar .nav-link").removeClass("active");
         
-        // Update Title
+        $("#" + tabName).addClass("active");
         document.getElementById("page-title").innerText = "Admin - " + tabName.charAt(0).toUpperCase() + tabName.slice(1);
     }
 
-    // 2. CHART (DASHBOARD)
-    const ctxDoctorVisits = document.getElementById('doctorVisitsChart').getContext('2d');
-    const docNames = ['Dr. Henry', 'Dr. Samuel', 'Dr. James', 'Dr. John', 'Dr. Alexander'];
-
-    new Chart(ctxDoctorVisits, {
-        type: 'bar',
-        data: {
-            labels: docNames, 
-            datasets: [{
-                label: 'Patient Visits',
-                data: [145, 132, 120, 155, 98], 
-                backgroundColor: 'rgba(34, 58, 102, 0.7)',
-                borderColor: '#223a66',
-                borderWidth: 1,
-                borderRadius: 5,
-                barPercentage: 0.6
-            }]
-        },
-        options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { x: { beginAtZero: true } }
-        }
-    });
+    // --- 3. CHART ---
+    function initChart() {
+        const ctxDoctorVisits = document.getElementById('doctorVisitsChart').getContext('2d');
+        new Chart(ctxDoctorVisits, {
+            type: 'bar',
+            data: {
+                labels: ['Dr. Henry', 'Dr. Samuel', 'Dr. James', 'Dr. John', 'Dr. Alexander'], 
+                datasets: [{
+                    label: 'Patient Visits',
+                    data: [145, 132, 120, 155, 98], 
+                    backgroundColor: 'rgba(34, 58, 102, 0.7)',
+                    borderColor: '#223a66',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                indexAxis: 'y', 
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { beginAtZero: true } }
+            }
+        });
+    }
 </script>
 
 </body>
