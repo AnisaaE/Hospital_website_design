@@ -65,7 +65,6 @@
 
     <script>
         $(document).ready(function(){
-            // 1. Зареждаме Header и Footer
             $("#header-placeholder").load("header.html");
             $("#footer-placeholder").load("footer.html");
 
@@ -80,13 +79,11 @@
                 $("#page-main-title").text(selectedDept + " Doctors");
                 $("#section-heading").text("Specialists in " + selectedDept);
             } else {
-                // Ако няма избран отдел, показваме всички
                 filteredDoctors = doctorsData;
                 $("#page-main-title").text("All Doctors");
                 $("#section-heading").text("All Specialists");
             }
 
-            // 4. Генериране на HTML за докторите
             let doctorsHtml = "";
 
             if (filteredDoctors.length > 0) {

@@ -102,21 +102,16 @@
 
 <script>
     $(document).ready(function(){
-        // 1. Зареждаме Header
         $("#header-placeholder").load("header.html");
 
-        // 2. Зареждаме Footer
         $("#footer-placeholder").load("footer.html");
 
-        // 2. Взимаме ID от URL
         const urlParams = new URLSearchParams(window.location.search);
         const serviceId = urlParams.get('id');
 
-        // 3. Търсим услугата в servicesData (не в doctorsData!)
         const service = servicesData.find(s => s.id == serviceId);
 
         if (service) {
-            // Попълваме данните
             $("#srv-name").text(service.name);
             $(".srv-name-title").text(service.name);
             $("#srv-category").text(service.category);

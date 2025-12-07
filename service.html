@@ -73,27 +73,22 @@
 
 <script>
     $(document).ready(function(){
-        // 1. Load Header
         $("#site-header").load("header.html");
         $("#footer-placeholder").load("footer.html");
 
-        // 2. Logic for Services
         const urlParams = new URLSearchParams(window.location.search);
-        const selectedCat = urlParams.get('cat'); // Взимаме категорията (Check-up, Laboratory, etc.)
+        const selectedCat = urlParams.get('cat'); 
 
         let filteredServices = [];
 
         if (selectedCat) {
-            // Филтриране по категория
             filteredServices = servicesData.filter(item => item.category === selectedCat);
             $("#page-main-title").text(selectedCat + " Services");
         } else {
-            // Показване на всичко
             filteredServices = servicesData;
             $("#page-main-title").text("All Services & Packages");
         }
 
-        // 3. Генериране на HTML
         let htmlContent = "";
 
         if (filteredServices.length > 0) {

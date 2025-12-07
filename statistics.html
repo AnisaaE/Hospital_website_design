@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-      /* Стилове за картите с графики */
       .chart-container {
           background: #fff;
           padding: 25px;
@@ -164,7 +163,6 @@
         $("#header-placeholder").load("header.html");
         $("#footer-placeholder").load("footer.html");
 
-        // --- 1. BAR CHART (Операции) ---
         const ctxSurgery = document.getElementById('surgeryChart').getContext('2d');
         new Chart(ctxSurgery, {
             type: 'bar',
@@ -174,8 +172,8 @@
                     label: '# of Procedures',
                     data: [120, 190, 80, 250, 300],
                     backgroundColor: [
-                        'rgba(34, 58, 102, 0.8)', // Тъмносиньо
-                        'rgba(225, 36, 84, 0.8)', // Червено
+                        'rgba(34, 58, 102, 0.8)', 
+                        'rgba(225, 36, 84, 0.8)', 
                         'rgba(34, 58, 102, 0.6)',
                         'rgba(225, 36, 84, 0.6)',
                         'rgba(34, 58, 102, 0.4)'
@@ -192,7 +190,6 @@
             }
         });
 
-        // --- 2. DOUGHNUT CHART (Възраст) ---
         const ctxAge = document.getElementById('ageChart').getContext('2d');
         new Chart(ctxAge, {
             type: 'doughnut',
@@ -201,10 +198,10 @@
                 datasets: [{
                     data: [15, 10, 45, 30],
                     backgroundColor: [
-                        '#e12454', // Червено
-                        '#223a66', // Синьо
-                        '#444',    // Сиво
-                        '#ddd'     // Светло
+                        '#e12454', 
+                        '#223a66', 
+                        '#444',    
+                        '#ddd'     
                     ],
                     hoverOffset: 4
                 }]
@@ -215,7 +212,6 @@
             }
         });
 
-        // --- 3. LINE CHART (Възстановени пациенти) ---
         const ctxRecovery = document.getElementById('recoveryChart').getContext('2d');
         new Chart(ctxRecovery, {
             type: 'line',
@@ -226,8 +222,8 @@
                     data: [65, 59, 80, 81, 156, 185, 210],
                     fill: true,
                     borderColor: '#e12454',
-                    backgroundColor: 'rgba(225, 36, 84, 0.1)', // Лек червен фон
-                    tension: 0.4 // Прави линията извита (smooth)
+                    backgroundColor: 'rgba(225, 36, 84, 0.1)', 
+                    tension: 0.4 
                 }]
             },
             options: {
@@ -235,22 +231,20 @@
             }
         });
 
-        // --- 4. RADAR CHART (Качество) ---
-     // --- 4. POLAR AREA CHART (Качество - Нова версия) ---
         const ctxQuality = document.getElementById('qualityChart').getContext('2d');
         new Chart(ctxQuality, {
-            type: 'polarArea', // Сменихме типа от 'radar' на 'polarArea'
+            type: 'polarArea', 
             data: {
                 labels: ['Hygiene', 'Staff Care', 'Wait Time', 'Equipment', 'Price'],
                 datasets: [{
                     label: 'Patient Rating (out of 10)',
                     data: [9.5, 9.0, 8.5, 9.8, 8.0],
                     backgroundColor: [
-                        'rgba(225, 36, 84, 0.7)',  // Червено
-                        'rgba(34, 58, 102, 0.7)',  // Тъмно синьо
-                        'rgba(225, 36, 84, 0.5)',  // По-светло червено
-                        'rgba(34, 58, 102, 0.5)',  // По-светло синьо
-                        'rgba(100, 100, 100, 0.5)' // Сиво
+                        'rgba(225, 36, 84, 0.7)',  
+                        'rgba(34, 58, 102, 0.7)',  
+                        'rgba(225, 36, 84, 0.5)',  
+                        'rgba(34, 58, 102, 0.5)',  
+                        'rgba(100, 100, 100, 0.5)' 
                     ],
                     borderWidth: 1
                 }]
@@ -267,7 +261,7 @@
                     }
                 },
                 plugins: {
-                    legend: { position: 'bottom' } // Легендата долу
+                    legend: { position: 'bottom' } 
                 }
             }
         });

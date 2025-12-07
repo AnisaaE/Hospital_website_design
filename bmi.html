@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-      /* Специални стилове за калкулатора */
       .bmi-box {
           background: #fff;
           padding: 40px;
@@ -20,7 +19,7 @@
           box-shadow: 0 10px 30px rgba(0,0,0,0.1);
       }
       .result-box {
-          display: none; /* Скрито по подразбиране */
+          display: none; 
           background: #f4f9fc;
           padding: 30px;
           border-radius: 10px;
@@ -131,59 +130,52 @@
         $("#header-placeholder").load("header.html");
         $("#footer-placeholder").load("footer.html");
 
-        // ЛОГИКА ЗА КАЛКУЛАТОРА
         $("#bmi-form").on("submit", function(e){
             e.preventDefault();
 
-            // 1. Взимане на данни
             let h = parseFloat($("#height").val());
             let w = parseFloat($("#weight").val());
 
             if(h > 0 && w > 0){
-                // 2. Смятане (Формула: кг / м²)
                 let heightInMeters = h / 100;
                 let bmi = w / (heightInMeters * heightInMeters);
-                bmi = bmi.toFixed(1); // Закръгляне до 1 знак
+                bmi = bmi.toFixed(1);
 
-                // 3. Логика за статус и препоръка
                 let status = "";
                 let advice = "";
-                let recommendedServiceId = 0; // ID от data.js
+                let recommendedServiceId = 0; 
 
                 if (bmi < 18.5) {
                     status = "Underweight";
                     advice = "Your body weight is lower than normal. We recommend a full blood test to check for vitamin deficiencies or anemia.";
-                    recommendedServiceId = 5; // ID 5 е "Full Blood Panel" в data.js
+                    recommendedServiceId = 5; 
                 } 
                 else if (bmi >= 18.5 && bmi <= 24.9) {
                     status = "Healthy Weight";
                     advice = "Great job! Keep maintaining your health. We recommend a standard annual check-up to stay safe.";
-                    recommendedServiceId = 1; // ID 1 е "Standard Check-up"
+                    recommendedServiceId = 1; 
                 } 
                 else if (bmi >= 25 && bmi <= 29.9) {
                     status = "Overweight";
                     advice = "You are slightly above the ideal weight. It's a good time to check your heart health and cholesterol levels.";
-                    recommendedServiceId = 1; // Standard Check-up (или Cardiac ако имаш)
+                    recommendedServiceId = 1; 
                 } 
                 else {
                     status = "Obese";
                     advice = "Your health might be at risk. We strongly recommend a full body scan or a cardiac consultation.";
-                    recommendedServiceId = 8; // ID 8 е "MRI Scan" (или кардиология)
+                    recommendedServiceId = 8; 
                 }
 
-                // 4. Показване на резултатите
                 $("#bmi-value").text(bmi);
                 $("#bmi-status").text(status);
                 $("#medical-advice").text(advice);
 
-                // Оцветяване на статуса
                 if(status === "Healthy Weight") {
-                    $("#bmi-status").css("color", "#28a745"); // Зелено
+                    $("#bmi-status").css("color", "#28a745"); 
                 } else {
-                    $("#bmi-status").css("color", "#e12454"); // Червено
+                    $("#bmi-status").css("color", "#e12454"); 
                 }
 
-                // 5. Взимане на услугата от data.js и показване
                 if(typeof servicesData !== 'undefined') {
                     const service = servicesData.find(s => s.id == recommendedServiceId);
                     if(service) {
@@ -201,7 +193,6 @@
                     }
                 }
 
-                // Анимация за появяване
                 $("#placeholder-image").hide();
                 $("#result-container").fadeIn();
             }

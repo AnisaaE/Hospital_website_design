@@ -142,11 +142,9 @@ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48331.358892363416!2d
 
 <script>
     $(document).ready(function(){
-        // 1. Зареждане на Header
         $("#header-placeholder").load("header.html");
 		$("#footer-placeholder").load("footer.html");
 
-        // 2. Логика за формата (Симулация)
         $('#contact-form').on('submit', function(e) {
             e.preventDefault(); 
             $('.contact__msg').fadeIn();
